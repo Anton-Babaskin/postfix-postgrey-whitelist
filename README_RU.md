@@ -1,15 +1,15 @@
 [🇬🇧 English](README.md) · 🇷🇺 Русский
 
-# 📬 MIAB Whitelists
+# 📬 postfix-postgrey-whitelist
 
 ### Набор инструментов для управления whitelist Postfix и Postgrey на Mail-in-a-Box
 
 Два дополняющих друг друга Bash-инструмента: добавлять доверенных отправителей вручную и держать диапазоны облачных провайдеров в актуальном состоянии прямо из их SPF-записей.
 
-[![ShellCheck](https://img.shields.io/github/actions/workflow/status/Anton-Babaskin/miab-whitelists/shellcheck.yml?branch=main&style=for-the-badge&logo=githubactions&logoColor=white&label=ShellCheck)](https://github.com/Anton-Babaskin/miab-whitelists/actions/workflows/shellcheck.yml)
-[![Версия](https://img.shields.io/badge/version-2.4-1f6feb?style=for-the-badge)](https://github.com/Anton-Babaskin/miab-whitelists)
-[![Лицензия MIT](https://img.shields.io/github/license/Anton-Babaskin/miab-whitelists?style=for-the-badge)](LICENSE)
-[![Последний коммит](https://img.shields.io/github/last-commit/Anton-Babaskin/miab-whitelists?style=for-the-badge)](https://github.com/Anton-Babaskin/miab-whitelists/commits/main)
+[![ShellCheck](https://img.shields.io/github/actions/workflow/status/Anton-Babaskin/postfix-postgrey-whitelist/shellcheck.yml?branch=main&style=for-the-badge&logo=githubactions&logoColor=white&label=ShellCheck)](https://github.com/Anton-Babaskin/postfix-postgrey-whitelist/actions/workflows/shellcheck.yml)
+[![Версия](https://img.shields.io/badge/version-2.5-1f6feb?style=for-the-badge)](https://github.com/Anton-Babaskin/postfix-postgrey-whitelist)
+[![Лицензия MIT](https://img.shields.io/github/license/Anton-Babaskin/postfix-postgrey-whitelist?style=for-the-badge)](LICENSE)
+[![Последний коммит](https://img.shields.io/github/last-commit/Anton-Babaskin/postfix-postgrey-whitelist?style=for-the-badge)](https://github.com/Anton-Babaskin/postfix-postgrey-whitelist/commits/main)
 
 [![Bash](https://img.shields.io/badge/Bash-4%2B-4EAA25?style=for-the-badge&logo=gnubash&logoColor=white)](#)
 [![Mail-in-a-Box](https://img.shields.io/badge/Mail--in--a--Box-Compatible-1f6feb?style=for-the-badge)](#)
@@ -17,9 +17,9 @@
 [![Postgrey](https://img.shields.io/badge/Postgrey-Whitelist-6f42c1?style=for-the-badge)](#)
 [![Платформа](https://img.shields.io/badge/Debian%20%7C%20Ubuntu-Supported-E95420?style=for-the-badge&logo=ubuntu&logoColor=white)](#)
 
-[![Звёзды](https://img.shields.io/github/stars/Anton-Babaskin/miab-whitelists?style=flat-square)](https://github.com/Anton-Babaskin/miab-whitelists/stargazers)
-[![Задачи](https://img.shields.io/github/issues/Anton-Babaskin/miab-whitelists?style=flat-square)](https://github.com/Anton-Babaskin/miab-whitelists/issues)
-[![Форки](https://img.shields.io/github/forks/Anton-Babaskin/miab-whitelists?style=flat-square)](https://github.com/Anton-Babaskin/miab-whitelists/forks)
+[![Звёзды](https://img.shields.io/github/stars/Anton-Babaskin/postfix-postgrey-whitelist?style=flat-square)](https://github.com/Anton-Babaskin/postfix-postgrey-whitelist/stargazers)
+[![Задачи](https://img.shields.io/github/issues/Anton-Babaskin/postfix-postgrey-whitelist?style=flat-square)](https://github.com/Anton-Babaskin/postfix-postgrey-whitelist/issues)
+[![Форки](https://img.shields.io/github/forks/Anton-Babaskin/postfix-postgrey-whitelist?style=flat-square)](https://github.com/Anton-Babaskin/postfix-postgrey-whitelist/forks)
 
 ---
 
@@ -155,8 +155,8 @@ add_whitelists.sh --check    # exit 0 = подключено, exit 2 = нет
 #### Шаг 1. Установка
 
 ```bash
-git clone https://github.com/Anton-Babaskin/miab-whitelists.git
-cd miab-whitelists
+git clone https://github.com/Anton-Babaskin/postfix-postgrey-whitelist.git
+cd postfix-postgrey-whitelist
 chmod +x add_whitelists.sh
 ```
 
@@ -602,7 +602,7 @@ journalctl -u miab-whitelist-sync.service -n 50   # логи синхрониз�
 ## 📦 Структура репозитория
 
 ```
-miab-whitelists/
+postfix-postgrey-whitelist/
 ├── .github/
 │   ├── ISSUE_TEMPLATE/
 │   │   ├── bug_report.yml
@@ -648,7 +648,7 @@ miab-whitelists/
 
 | Репозиторий | Назначение |
 |---|---|
-| [`miab-whitelists`](https://github.com/Anton-Babaskin/miab-whitelists) | Универсальный обработчик whitelist |
+| [`postfix-postgrey-whitelist`](https://github.com/Anton-Babaskin/postfix-postgrey-whitelist) | Универсальный обработчик whitelist |
 | [`mass-domain-miab-whitelist`](https://github.com/Anton-Babaskin/mass-domain-miab-whitelist) | Массовый импортёр готового whitelist |
 | [`miab-whitelist-installer`](https://github.com/Anton-Babaskin/miab-whitelist-installer) | Автоматический установщик полного набора инструментов |
 

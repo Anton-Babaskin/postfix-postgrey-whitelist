@@ -12,7 +12,7 @@ We expect all participants to communicate professionally and constructively, and
 
 ## Enforcement
 
-Instances of unacceptable behavior may be reported privately via [GitHub Security Advisories](https://github.com/Anton-Babaskin/miab-whitelists/security/advisories/new) or by contacting the project maintainer directly through GitHub.
+Instances of unacceptable behavior may be reported privately via [GitHub Security Advisories](https://github.com/Anton-Babaskin/postfix-postgrey-whitelist/security/advisories/new) or by contacting the project maintainer directly through GitHub.
 
 All reports will be reviewed and investigated promptly and fairly.
 

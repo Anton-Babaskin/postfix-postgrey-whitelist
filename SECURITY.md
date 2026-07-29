@@ -11,7 +11,7 @@
 
 **Please do not open a public GitHub issue for security vulnerabilities.**
 
-Report security issues privately via [GitHub Security Advisories](https://github.com/Anton-Babaskin/miab-whitelists/security/advisories/new).
+Report security issues privately via [GitHub Security Advisories](https://github.com/Anton-Babaskin/postfix-postgrey-whitelist/security/advisories/new).
 
 Include:
 - a description of the issue;

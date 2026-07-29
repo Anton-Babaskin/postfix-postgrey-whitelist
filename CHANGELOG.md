@@ -6,6 +6,18 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+## [2.5.0] – 2026-07-29
+Project renamed: **miab-whitelists** → **postfix-postgrey-whitelist**
+(new home: https://github.com/Anton-Babaskin/postfix-postgrey-whitelist).
+No functional changes — runtime paths (`/etc/miab-whitelists/sync.conf`,
+installed file locations, systemd timer name) are untouched, existing
+deployments keep working without any migration steps.
+
+### Changed
+- All repository links, badges, clone instructions and project references in
+  the documentation now point to `postfix-postgrey-whitelist`.
+- `add_whitelists.sh` reports v2.5 (version bump only, no behavior changes).
+
 ## [2.4.1] – 2026-07-20
 `refresh_cloud_senders.sh` v1.3 — closes the remaining review findings.
 ### Fixed

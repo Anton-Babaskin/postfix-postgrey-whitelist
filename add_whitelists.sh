@@ -33,7 +33,7 @@
 
 set -Eeuo pipefail
 
-VERSION="2.4"
+VERSION="2.5"
 
 POSTFIX_FILE="/etc/postfix/client_whitelist"
 CIDR_FILE="/etc/postfix/client_whitelist_cidr"

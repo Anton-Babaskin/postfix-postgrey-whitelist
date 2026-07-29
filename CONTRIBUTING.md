@@ -1,4 +1,4 @@
-# Contributing to miab-whitelists
+# Contributing to postfix-postgrey-whitelist
 
 Thank you for considering a contribution. This document explains how to get involved.
 

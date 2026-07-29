@@ -4,14 +4,14 @@
 
 <div align="center">
 
-# 📬 MIAB Whitelists
+# 📬 postfix-postgrey-whitelist
 
 <!-- quick-start -->
 
 ## ⚡ Quick Start
 
 ```bash
-git clone https://github.com/Anton-Babaskin/miab-whitelists.git && cd miab-whitelists && chmod +x add_whitelists.sh && sudo ./add_whitelists.sh --setup && sudo ./add_whitelists.sh example.com
+git clone https://github.com/Anton-Babaskin/postfix-postgrey-whitelist.git && cd postfix-postgrey-whitelist && chmod +x add_whitelists.sh && sudo ./add_whitelists.sh --setup && sudo ./add_whitelists.sh example.com
 ```
 
 > [!IMPORTANT]
@@ -24,15 +24,15 @@ git clone https://github.com/Anton-Babaskin/miab-whitelists.git && cd miab-white
 </p>
 
 <p>
-  <a href="https://github.com/Anton-Babaskin/miab-whitelists/actions/workflows/shellcheck.yml">
-    <img alt="ShellCheck" src="https://img.shields.io/github/actions/workflow/status/Anton-Babaskin/miab-whitelists/shellcheck.yml?branch=main&style=for-the-badge&logo=githubactions&logoColor=white&label=ShellCheck">
+  <a href="https://github.com/Anton-Babaskin/postfix-postgrey-whitelist/actions/workflows/shellcheck.yml">
+    <img alt="ShellCheck" src="https://img.shields.io/github/actions/workflow/status/Anton-Babaskin/postfix-postgrey-whitelist/shellcheck.yml?branch=main&style=for-the-badge&logo=githubactions&logoColor=white&label=ShellCheck">
   </a>
-  <img alt="Version" src="https://img.shields.io/badge/version-2.4-1f6feb?style=for-the-badge">
+  <img alt="Version" src="https://img.shields.io/badge/version-2.5-1f6feb?style=for-the-badge">
   <a href="./LICENSE">
-    <img alt="MIT License" src="https://img.shields.io/github/license/Anton-Babaskin/miab-whitelists?style=for-the-badge">
+    <img alt="MIT License" src="https://img.shields.io/github/license/Anton-Babaskin/postfix-postgrey-whitelist?style=for-the-badge">
   </a>
-  <a href="https://github.com/Anton-Babaskin/miab-whitelists/commits/main">
-    <img alt="Last commit" src="https://img.shields.io/github/last-commit/Anton-Babaskin/miab-whitelists?style=for-the-badge">
+  <a href="https://github.com/Anton-Babaskin/postfix-postgrey-whitelist/commits/main">
+    <img alt="Last commit" src="https://img.shields.io/github/last-commit/Anton-Babaskin/postfix-postgrey-whitelist?style=for-the-badge">
   </a>
 </p>
 
@@ -45,14 +45,14 @@ git clone https://github.com/Anton-Babaskin/miab-whitelists.git && cd miab-white
 </p>
 
 <p>
-  <a href="https://github.com/Anton-Babaskin/miab-whitelists/stargazers">
-    <img alt="Stars" src="https://img.shields.io/github/stars/Anton-Babaskin/miab-whitelists?style=flat-square">
+  <a href="https://github.com/Anton-Babaskin/postfix-postgrey-whitelist/stargazers">
+    <img alt="Stars" src="https://img.shields.io/github/stars/Anton-Babaskin/postfix-postgrey-whitelist?style=flat-square">
   </a>
-  <a href="https://github.com/Anton-Babaskin/miab-whitelists/issues">
-    <img alt="Issues" src="https://img.shields.io/github/issues/Anton-Babaskin/miab-whitelists?style=flat-square">
+  <a href="https://github.com/Anton-Babaskin/postfix-postgrey-whitelist/issues">
+    <img alt="Issues" src="https://img.shields.io/github/issues/Anton-Babaskin/postfix-postgrey-whitelist?style=flat-square">
   </a>
-  <a href="https://github.com/Anton-Babaskin/miab-whitelists/forks">
-    <img alt="Forks" src="https://img.shields.io/github/forks/Anton-Babaskin/miab-whitelists?style=flat-square">
+  <a href="https://github.com/Anton-Babaskin/postfix-postgrey-whitelist/forks">
+    <img alt="Forks" src="https://img.shields.io/github/forks/Anton-Babaskin/postfix-postgrey-whitelist?style=flat-square">
   </a>
 </p>
 
@@ -192,8 +192,8 @@ add_whitelists.sh --check    # exit 0 = wired, exit 2 = not wired
 #### Step 1. Install
 
 ```bash
-git clone https://github.com/Anton-Babaskin/miab-whitelists.git
-cd miab-whitelists
+git clone https://github.com/Anton-Babaskin/postfix-postgrey-whitelist.git
+cd postfix-postgrey-whitelist
 chmod +x add_whitelists.sh
 ```
 
@@ -640,7 +640,7 @@ journalctl -u miab-whitelist-sync.service -n 50   # sync logs
 ## 📦 Repository structure
 
 ```text
-miab-whitelists/
+postfix-postgrey-whitelist/
 ├── .github/
 │   ├── ISSUE_TEMPLATE/
 │   │   ├── bug_report.yml
@@ -686,7 +686,7 @@ The project is designed for Mail-in-a-Box servers, but `add_whitelists.sh` also 
 
 | Repository                                                                                   | Purpose                                      |
 | -------------------------------------------------------------------------------------------- | -------------------------------------------- |
-| [`miab-whitelists`](https://github.com/Anton-Babaskin/miab-whitelists)                       | Reusable whitelist processing engine         |
+| [`postfix-postgrey-whitelist`](https://github.com/Anton-Babaskin/postfix-postgrey-whitelist)                       | Reusable whitelist processing engine         |
 | [`mass-domain-miab-whitelist`](https://github.com/Anton-Babaskin/mass-domain-miab-whitelist) | Predefined bulk whitelist importer           |
 | [`miab-whitelist-installer`](https://github.com/Anton-Babaskin/miab-whitelist-installer)     | Automated installer for the complete toolkit |
 
