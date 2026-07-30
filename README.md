@@ -17,7 +17,7 @@ git clone https://github.com/Anton-Babaskin/postfix-postgrey-whitelist.git && cd
 > [!IMPORTANT]
 > This changes Postfix/Postgrey whitelist configuration. Use -n for a dry run.
 
-### A toolkit for managing Postfix & Postgrey whitelists on Mail-in-a-Box
+### A toolkit for managing Postfix & Postgrey whitelists on any Debian/Ubuntu mail server (Mail-in-a-Box included)
 
 <p>
   Two complementary Bash tools: add trusted senders by hand, and keep cloud provider IP ranges fresh straight from their SPF records.
@@ -85,7 +85,7 @@ sudo ./add_whitelists.sh -f new.txt
 
 # 🧩 `add_whitelists.sh`
 
-Safely adds trusted senders to the Postfix and Postgrey whitelist files used on Mail-in-a-Box servers.
+Safely adds trusted senders to the Postfix and Postgrey whitelist files on any server that runs both — Mail-in-a-Box, a manual Postfix+Postgrey install, or similar setups.
 
 ```bash
 sudo ./add_whitelists.sh example.com
@@ -610,13 +610,13 @@ sudo git clone git@github.example.com:you/corporate-whitelist.git /opt/corporate
 sudo ./sync_whitelists.sh --install
 
 # 3. Point the config at the repo
-sudo nano /etc/miab-whitelists/sync.conf   # set REPO_DIR="/opt/corporate-whitelist"
+sudo nano /etc/postfix-postgrey-whitelist/sync.conf   # set REPO_DIR="/opt/corporate-whitelist"
 
 # 4. Test a cycle manually
 sudo sync_whitelists.sh
 ```
 
-`--install` writes `/etc/miab-whitelists/sync.conf` (mode 600), copies the script to `/usr/local/bin`, and enables `miab-whitelist-sync.timer` — daily at 06:30 with a ±30 min randomized delay (so a fleet doesn't hammer the git server simultaneously) and `Persistent=true` (a server that was down catches up on boot).
+`--install` writes `/etc/postfix-postgrey-whitelist/sync.conf` (mode 600), copies the script to `/usr/local/bin`, and enables `postfix-postgrey-whitelist-sync.timer` — daily at 06:30 with a ±30 min randomized delay (so a fleet doesn't hammer the git server simultaneously) and `Persistent=true` (a server that was down catches up on boot).
 
 ### Config reference
 
@@ -631,8 +631,8 @@ sudo sync_whitelists.sh
 ### Monitoring
 
 ```bash
-systemctl list-timers miab-whitelist-sync.timer   # next/last run
-journalctl -u miab-whitelist-sync.service -n 50   # sync logs
+systemctl list-timers postfix-postgrey-whitelist-sync.timer   # next/last run
+journalctl -u postfix-postgrey-whitelist-sync.service -n 50   # sync logs
 ```
 
 ---
@@ -653,7 +653,8 @@ postfix-postgrey-whitelist/
 │   └── whitelist.example.txt
 ├── tests/
 │   ├── run_tests.sh
-│   └── run_sync_tests.sh
+│   ├── run_sync_tests.sh
+│   └── run_refresh_tests.sh
 ├── add_whitelists.sh
 ├── refresh_cloud_senders.sh
 ├── sync_whitelists.sh
@@ -686,7 +687,6 @@ The project is designed for Mail-in-a-Box servers, but `add_whitelists.sh` also 
 
 | Repository                                                                                   | Purpose                                      |
 | -------------------------------------------------------------------------------------------- | -------------------------------------------- |
-| [`postfix-postgrey-whitelist`](https://github.com/Anton-Babaskin/postfix-postgrey-whitelist)                       | Reusable whitelist processing engine         |
 | [`mass-domain-miab-whitelist`](https://github.com/Anton-Babaskin/mass-domain-miab-whitelist) | Predefined bulk whitelist importer           |
 | [`miab-whitelist-installer`](https://github.com/Anton-Babaskin/miab-whitelist-installer)     | Automated installer for the complete toolkit |
 

@@ -2,7 +2,7 @@
 
 # 📬 postfix-postgrey-whitelist
 
-### Набор инструментов для управления whitelist Postfix и Postgrey на Mail-in-a-Box
+### Набор инструментов для управления whitelist Postfix и Postgrey на любом почтовом сервере Debian/Ubuntu (включая Mail-in-a-Box)
 
 Два дополняющих друг друга Bash-инструмента: добавлять доверенных отправителей вручную и держать диапазоны облачных провайдеров в актуальном состоянии прямо из их SPF-записей.
 
@@ -48,7 +48,7 @@ sudo ./add_whitelists.sh -f new.txt
 
 # 🧩 `add_whitelists.sh`
 
-Безопасно добавляет доверенных отправителей в whitelist-файлы Postfix и Postgrey, используемые на серверах Mail-in-a-Box.
+Безопасно добавляет доверенных отправителей в whitelist-файлы Postfix и Postgrey на любом сервере, где работают оба — Mail-in-a-Box, ручная установка Postfix+Postgrey или схожие конфигурации.
 
 ```bash
 sudo ./add_whitelists.sh example.com
@@ -572,13 +572,13 @@ sudo git clone git@github.example.com:you/corporate-whitelist.git /opt/corporate
 sudo ./sync_whitelists.sh --install
 
 # 3. Указываем путь к репозиторию
-sudo nano /etc/miab-whitelists/sync.conf   # REPO_DIR="/opt/corporate-whitelist"
+sudo nano /etc/postfix-postgrey-whitelist/sync.conf   # REPO_DIR="/opt/corporate-whitelist"
 
 # 4. Проверяем цикл вручную
 sudo sync_whitelists.sh
 ```
 
-`--install` создаёт `/etc/miab-whitelists/sync.conf` (права 600), копирует скрипт в `/usr/local/bin` и включает `miab-whitelist-sync.timer` — ежедневно в 06:30 со случайной задержкой ±30 минут (чтобы парк не бил в git-сервер одновременно) и `Persistent=true` (выключенный сервер навёрстывает после загрузки).
+`--install` создаёт `/etc/postfix-postgrey-whitelist/sync.conf` (права 600), копирует скрипт в `/usr/local/bin` и включает `postfix-postgrey-whitelist-sync.timer` — ежедневно в 06:30 со случайной задержкой ±30 минут (чтобы парк не бил в git-сервер одновременно) и `Persistent=true` (выключенный сервер навёрстывает после загрузки).
 
 ### Справочник конфига
 
@@ -593,8 +593,8 @@ sudo sync_whitelists.sh
 ### Мониторинг
 
 ```bash
-systemctl list-timers miab-whitelist-sync.timer   # следующий/последний запуск
-journalctl -u miab-whitelist-sync.service -n 50   # логи синхронизации
+systemctl list-timers postfix-postgrey-whitelist-sync.timer   # следующий/последний запуск
+journalctl -u postfix-postgrey-whitelist-sync.service -n 50   # логи синхронизации
 ```
 
 ---
@@ -615,7 +615,8 @@ postfix-postgrey-whitelist/
 │   └── whitelist.example.txt
 ├── tests/
 │   ├── run_tests.sh
-│   └── run_sync_tests.sh
+│   ├── run_sync_tests.sh
+│   └── run_refresh_tests.sh
 ├── add_whitelists.sh
 ├── refresh_cloud_senders.sh
 ├── sync_whitelists.sh
@@ -648,7 +649,6 @@ postfix-postgrey-whitelist/
 
 | Репозиторий | Назначение |
 |---|---|
-| [`postfix-postgrey-whitelist`](https://github.com/Anton-Babaskin/postfix-postgrey-whitelist) | Универсальный обработчик whitelist |
 | [`mass-domain-miab-whitelist`](https://github.com/Anton-Babaskin/mass-domain-miab-whitelist) | Массовый импортёр готового whitelist |
 | [`miab-whitelist-installer`](https://github.com/Anton-Babaskin/miab-whitelist-installer) | Автоматический установщик полного набора инструментов |
 

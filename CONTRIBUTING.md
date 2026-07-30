@@ -22,11 +22,14 @@ Thank you for considering a contribution. This document explains how to get invo
 
 ## Before opening a pull request
 
-Run both checks locally and make sure they pass cleanly:
+Run the checks locally and make sure they pass cleanly:
 
 ```bash
-bash -n add_whitelists.sh
-shellcheck add_whitelists.sh
+bash -n add_whitelists.sh refresh_cloud_senders.sh sync_whitelists.sh
+shellcheck add_whitelists.sh refresh_cloud_senders.sh sync_whitelists.sh
+bash tests/run_tests.sh
+bash tests/run_sync_tests.sh
+bash tests/run_refresh_tests.sh
 ```
 
 If you changed documented behavior:

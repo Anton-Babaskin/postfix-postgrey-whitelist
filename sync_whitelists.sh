@@ -6,26 +6,29 @@
 #   1. git pull --ff-only in the whitelist repo
 #   2. add_whitelists.sh -f <whitelist file>   (idempotent, fast)
 #   3. add_whitelists.sh --check; if the Postfix maps got unwired
-#      (e.g. a MIAB update rewrote main.cf) -> automatic --setup
+#      (e.g. a Mail-in-a-Box update rewrote main.cf) -> automatic --setup
 #   4. on any failure: syslog + optional e-mail alert
 #
 # Usage:
-#   sudo sync_whitelists.sh                  # sync using /etc/miab-whitelists/sync.conf
+#   sudo sync_whitelists.sh                  # sync using /etc/postfix-postgrey-whitelist/sync.conf
 #   sudo sync_whitelists.sh -c FILE          # alternate config
 #   sudo sync_whitelists.sh --install        # write sample config + systemd timer
 #   sync_whitelists.sh --version
 
 set -Eeuo pipefail
 
-VERSION="1.0"
+VERSION="1.1"
 
-CONFIG_FILE="/etc/miab-whitelists/sync.conf"
-UNIT_NAME="miab-whitelist-sync"
+CONFIG_FILE="/etc/postfix-postgrey-whitelist/sync.conf"
+DEFAULT_CONFIG_FILE="$CONFIG_FILE"
+LEGACY_CONFIG_FILE="/etc/miab-whitelists/sync.conf"
+UNIT_NAME="postfix-postgrey-whitelist-sync"
+LEGACY_UNIT_NAME="miab-whitelist-sync"
 
 usage() {
   cat <<'EOF'
 Usage:
-  sync_whitelists.sh [-c CONFIG]   Run a sync cycle (default config: /etc/miab-whitelists/sync.conf)
+  sync_whitelists.sh [-c CONFIG]   Run a sync cycle (default config: /etc/postfix-postgrey-whitelist/sync.conf)
   sync_whitelists.sh --install     Create sample config and enable a daily systemd timer
   sync_whitelists.sh --version     Show version
   sync_whitelists.sh -h            Show this help
@@ -58,10 +61,25 @@ require_root() {
 
 do_install() {
   require_root
+
+  # Migrate a pre-2.6 installation, if present.
+  if [ ! -f "$CONFIG_FILE" ] && [ -f "$LEGACY_CONFIG_FILE" ]; then
+    mkdir -p "$(dirname "$CONFIG_FILE")"
+    cp -a "$LEGACY_CONFIG_FILE" "$CONFIG_FILE"
+    msg "📦 Migrated config: $LEGACY_CONFIG_FILE -> $CONFIG_FILE"
+  fi
+  if [ -f "/etc/systemd/system/${LEGACY_UNIT_NAME}.timer" ]; then
+    msg "🧹 Removing legacy timer ${LEGACY_UNIT_NAME}.timer"
+    systemctl disable --now "${LEGACY_UNIT_NAME}.timer" 2>/dev/null || true
+    rm -f "/etc/systemd/system/${LEGACY_UNIT_NAME}.timer" \
+          "/etc/systemd/system/${LEGACY_UNIT_NAME}.service"
+    systemctl daemon-reload
+  fi
+
   mkdir -p "$(dirname "$CONFIG_FILE")"
   if [ ! -f "$CONFIG_FILE" ]; then
     cat > "$CONFIG_FILE" <<'EOF'
-# miab-whitelists sync configuration (sourced by sync_whitelists.sh as root)
+# postfix-postgrey-whitelist sync configuration (sourced by sync_whitelists.sh as root)
 
 # Git repository containing your whitelist (clone it first, e.g. to /opt).
 REPO_DIR=""
@@ -94,7 +112,7 @@ EOF
 
   cat > "/etc/systemd/system/${UNIT_NAME}.service" <<EOF
 [Unit]
-Description=Sync MIAB whitelists from git
+Description=Sync Postfix/Postgrey whitelists from git
 After=network-online.target
 Wants=network-online.target
 
@@ -105,7 +123,7 @@ EOF
 
   cat > "/etc/systemd/system/${UNIT_NAME}.timer" <<EOF
 [Unit]
-Description=Daily MIAB whitelist sync
+Description=Daily Postfix/Postgrey whitelist sync
 
 [Timer]
 OnCalendar=*-*-* 06:30:00
@@ -138,6 +156,13 @@ while getopts ":c:h" opt; do
     *) usage ;;
   esac
 done
+
+# Backward compatibility (pre-2.6): fall back to the old config location.
+if [ "$CONFIG_FILE" = "$DEFAULT_CONFIG_FILE" ] && [ ! -f "$CONFIG_FILE" ] \
+   && [ -f "$LEGACY_CONFIG_FILE" ]; then
+  CONFIG_FILE="$LEGACY_CONFIG_FILE"
+  msg "⚠️  Using legacy config $LEGACY_CONFIG_FILE — re-run --install to migrate it."
+fi
 
 # --- sync cycle ---
 require_root
@@ -183,9 +208,9 @@ LIST_PATH="$REPO_DIR/$WHITELIST_FILE"
 
 if ! "$ADD_SCRIPT" --check >/dev/null 2>&1; then
   if [ "$AUTO_SETUP" = "1" ]; then
-    msg "⚠️  Postfix maps are not wired (MIAB update?) — running --setup"
+    msg "⚠️  Postfix maps are not wired (mail-server config regenerated?) — running --setup"
     "$ADD_SCRIPT" --setup || die "--setup failed"
-    alert "Postfix maps were unwired (likely a MIAB update); --setup re-applied automatically."
+    alert "Postfix maps were unwired (likely an automated config regeneration, e.g. Mail-in-a-Box); --setup re-applied automatically."
   else
     die "Postfix maps are not wired and AUTO_SETUP=0 — run: sudo add_whitelists.sh --setup"
   fi

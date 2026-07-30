@@ -6,6 +6,21 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+## [2.6.0] – 2026-07-29
+Completes the rename started in 2.5.0 and aligns runtime paths with the project name.
+### Changed
+- `sync_whitelists.sh` v1.1: default config moved to
+  `/etc/postfix-postgrey-whitelist/sync.conf` and the systemd unit renamed to
+  `postfix-postgrey-whitelist-sync`. **Existing installations keep working**: the
+  script falls back to `/etc/miab-whitelists/sync.conf` when the new path is absent,
+  and `--install` migrates the config and removes the legacy timer automatically.
+- Documentation now states the real scope — any Debian/Ubuntu server running
+  Postfix + Postgrey, with Mail-in-a-Box as one supported target rather than the only one.
+- `CONTRIBUTING.md` covers all three scripts and all three test suites.
+### Removed
+- `CLAUDE.md` moved out of the repository root to `.claude/CLAUDE.md` (unchanged content).
+- Self-referencing row in the "Related repositories" table.
+
 ## [2.5.0] – 2026-07-29
 Project renamed: **miab-whitelists** → **postfix-postgrey-whitelist**
 (new home: https://github.com/Anton-Babaskin/postfix-postgrey-whitelist).
